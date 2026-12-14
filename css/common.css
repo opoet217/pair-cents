@@ -1,0 +1,111 @@
+/* ==========================================================================
+   Pair Cents Common Shell & Responsive Mobile / PWA / Capacitor Rules
+   - Desktop browser (>= 480px): centered 390x844 iPhone preview frame
+   - Mobile browser (< 480px), installed PWA, or Capacitor native App:
+     full-screen edge-to-edge layout + safe-area padding + hides mock iPhone bar
+   ========================================================================== */
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html, body {
+  height: 100%;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Mobile real device (< 480px): full-screen, no mock iPhone frame/status bar */
+@media (max-width: 479px) {
+  body {
+    padding: 0 !important;
+    background: #F8FAFC !important;
+    display: block !important;
+  }
+  .iphone-frame,
+  .app-shell {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100dvh !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
+  }
+  .mock-status-bar,
+  .mock-home-indicator {
+    display: none !important;
+  }
+}
+
+/* Installed PWA (Add to Home Screen) or Capacitor native app */
+@media (display-mode: standalone) {
+  body {
+    padding: 0 !important;
+    display: block !important;
+  }
+  .iphone-frame,
+  .app-shell {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100dvh !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
+  }
+  .mock-status-bar,
+  .mock-home-indicator {
+    display: none !important;
+  }
+}
+
+body.is-native-app {
+  padding: 0 !important;
+  display: block !important;
+}
+body.is-native-app .iphone-frame,
+body.is-native-app .app-shell {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100dvh !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+}
+body.is-native-app .mock-status-bar,
+body.is-native-app .mock-home-indicator {
+  display: none !important;
+}
+
+/* Floating launcher return pill (subtle top-left or corner switch) */
+.launcher-home-link {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  z-index: 60;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #FFFFFF;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.launcher-home-link:hover {
+  background: rgba(15, 23, 42, 0.95);
+  transform: translateY(-1px);
+}
+@media (max-width: 479px), (display-mode: standalone) {
+  .launcher-home-link {
+    display: none;
+  }
+}

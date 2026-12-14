@@ -1,0 +1,266 @@
+body {
+      font-family: 'Zen Maru Gothic', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 15%, #2D3A3A 0%, #1B2428 60%, #10171A 100%);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #3D312A;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Standard iPhone Viewport Shell (390x844) */
+    .iphone-frame {
+      width: 100%;
+      max-width: 390px;
+      height: 100vh;
+      background: #FAF6F0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    @media (min-width: 480px) {
+      body { padding: 14px 12px; }
+      .iphone-frame {
+        height: min(844px, calc(100vh - 28px));
+        border-radius: 46px;
+        border: 8px solid #1E293B;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(255, 255, 255, 0.14);
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Uniform-thickness Die-cut White Sticker Outline (造景シール風・等粗白枠) */
+    .diorama-sticker {
+      filter: url(#sticker-outline);
+      user-select: none;
+      -webkit-user-drag: none;
+      touch-action: none;
+      transition: transform 0.12s ease;
+    }
+    .diorama-sticker-selected {
+      filter: url(#sticker-outline-selected);
+      user-select: none;
+      -webkit-user-drag: none;
+      touch-action: none;
+    }
+    .diorama-thumb {
+      filter: url(#sticker-outline-sm);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Wallpapers */
+    .wall-cream-stripe {
+      background: repeating-linear-gradient(90deg, #FFFBF2 0px, #FFFBF2 22px, #F6ECD9 22px, #F6ECD9 44px);
+    }
+    .wall-mint-dot {
+      background-color: #E3F6EE;
+      background-image: radial-gradient(#A7E3C9 2.5px, transparent 2.5px);
+      background-size: 20px 20px;
+    }
+    .wall-sakura-check {
+      background-color: #FFF0F5;
+      background-image:
+        linear-gradient(90deg, rgba(249, 168, 212, 0.28) 50%, transparent 50%),
+        linear-gradient(rgba(249, 168, 212, 0.28) 50%, transparent 50%);
+      background-size: 26px 26px;
+    }
+    .wall-starry-night {
+      background:
+        radial-gradient(#FDE68A 1.6px, transparent 1.6px),
+        radial-gradient(#FFFFFF 1px, transparent 1px),
+        linear-gradient(180deg, #1E294B 0%, #31447A 100%);
+      background-size: 38px 38px, 24px 24px, 100% 100%;
+      background-position: 0 0, 12px 14px, 0 0;
+    }
+    .wall-cafe-brick {
+      background-color: #F4E6D8;
+      background-image:
+        linear-gradient(335deg, rgba(180, 130, 95, 0.16) 23px, transparent 23px),
+        linear-gradient(155deg, rgba(180, 130, 95, 0.16) 23px, transparent 23px);
+      background-size: 46px 26px;
+    }
+
+    /* Floors */
+    .floor-wood {
+      background: repeating-linear-gradient(0deg, #DFB88C 0px, #DFB88C 15px, #D2A676 15px, #D2A676 17px);
+    }
+    .floor-honey-tile {
+      background-color: #F8E7C9;
+      background-image:
+        linear-gradient(45deg, #EDD2A4 25%, transparent 25%, transparent 75%, #EDD2A4 75%),
+        linear-gradient(45deg, #EDD2A4 25%, transparent 25%, transparent 75%, #EDD2A4 75%);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+    .floor-pink-rug {
+      background-color: #FADCE8;
+      background-image: radial-gradient(#F4B7CE 1.8px, transparent 1.8px);
+      background-size: 14px 14px;
+    }
+    .floor-nordic-mint {
+      background: repeating-linear-gradient(45deg, #D5EFE6 0px, #D5EFE6 12px, #C2E5D9 12px, #C2E5D9 24px);
+    }
+    .wall-lavender {
+      background: repeating-linear-gradient(90deg, #F5F3FF 0px, #F5F3FF 20px, #EDE9FE 20px, #EDE9FE 40px);
+    }
+    .wall-sky-cloud {
+      background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 70%, #F0F9FF 100%);
+    }
+    .floor-checker {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(45deg, #E2E8F0 25%, transparent 25%, transparent 75%, #E2E8F0 75%),
+        linear-gradient(45deg, #E2E8F0 25%, transparent 25%, transparent 75%, #E2E8F0 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+    .floor-tatami {
+      background: repeating-linear-gradient(0deg, #D9E2B6 0px, #D9E2B6 14px, #C9D69E 14px, #C9D69E 16px);
+    }
+    .wall-peach { background: repeating-linear-gradient(90deg, #FFF1EB 0px, #FFF1EB 18px, #FFE1D6 18px, #FFE1D6 36px); }
+    .wall-lemon { background-color: #FEFCE8; background-image: radial-gradient(#FDE047 2.2px, transparent 2.2px); background-size: 20px 20px; }
+    .wall-forest { background-color: #DCFCE7; background-image: linear-gradient(135deg, rgba(34,197,94,0.12) 25%, transparent 25%, transparent 50%, rgba(34,197,94,0.12) 50%, rgba(34,197,94,0.12) 75%, transparent 75%); background-size: 28px 28px; }
+    .wall-denim { background-color: #3B5998; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 6px); }
+    .wall-cork { background-color: #D6A87C; background-image: radial-gradient(#B5835A 1.2px, transparent 1.2px); background-size: 10px 10px; }
+    .wall-sunset { background: linear-gradient(180deg, #FDBA74 0%, #FDA4AF 55%, #FBCFE8 100%); }
+    .wall-pastel { background: linear-gradient(135deg, #FCE7F3 0%, #E0E7FF 50%, #CCFBF1 100%); }
+    .floor-marble { background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 50%, #F1F5F9 100%); }
+    .floor-grass { background-color: #86EFAC; background-image: radial-gradient(#4ADE80 2px, transparent 2px); background-size: 14px 14px; }
+    .floor-darkwood { background: repeating-linear-gradient(0deg, #8D6242 0px, #8D6242 15px, #754E32 15px, #754E32 17px); }
+    .floor-terracotta { background-color: #E59866; background-image: linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px); background-size: 24px 24px; }
+    .floor-star-rug { background-color: #312E81; background-image: radial-gradient(#FDE68A 1.6px, transparent 1.6px); background-size: 22px 22px; }
+    .floor-cream-rug { background-color: #FFFBEB; background-image: radial-gradient(#FDE68A 1.6px, transparent 1.6px); background-size: 16px 16px; }
+
+    /* LINE-style Chat Ledger */
+    .line-chat-bg {
+      background-color: #8BAFD6;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .bubble-left {
+      position: relative;
+      background: #FFFFFF;
+      color: #2B211B;
+      border-radius: 16px;
+      border-top-left-radius: 4px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .bubble-left::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: -6px;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-right: 7px solid #FFFFFF;
+    }
+    .bubble-right {
+      position: relative;
+      background: #8CE052;
+      color: #1A2417;
+      border-radius: 16px;
+      border-top-right-radius: 4px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .bubble-right::after {
+      content: "";
+      position: absolute;
+      top: 9px;
+      right: -6px;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 7px solid #8CE052;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes gachaWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-10deg) scale(1.06); }
+      75% { transform: rotate(10deg) scale(1.06); }
+    }
+    .animate-pop { animation: popIn 0.24s ease-out forwards; }
+    .animate-wobble { animation: gachaWobble 0.35s ease-in-out infinite; }
+
+    /* Attached Long-Press English Dictionary Popover (附属辞書ボックス) */
+    .iphone-frame.dict-enabled {
+      -webkit-touch-callout: none;
+    }
+    .dict-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.16);
+      z-index: 54;
+      animation: fadeInBg 0.16s ease-out forwards;
+    }
+    @keyframes fadeInBg {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .dict-popover {
+      position: absolute;
+      z-index: 56;
+      width: min(326px, calc(100% - 20px));
+      background: #FFFDF9;
+      border: 2px solid #10B981;
+      border-radius: 22px;
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.26), 0 0 0 3px rgba(16, 185, 129, 0.14);
+      animation: dictPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes dictPopIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(5px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .dict-arrow {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #FFFDF9;
+      border-left: 2px solid #10B981;
+      border-top: 2px solid #10B981;
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+    .dict-arrow.top {
+      top: -7px;
+    }
+    .dict-arrow.bottom {
+      bottom: -7px;
+      transform: rotate(225deg);
+    }
+    .lp-ring {
+      position: fixed;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
+      pointer-events: none;
+      z-index: 90;
+    }
+    .lp-ring circle {
+      fill: rgba(16, 185, 129, 0.12);
+      stroke: #10B981;
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-dasharray: 113;
+      stroke-dashoffset: 113;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+      animation: lpFill 0.36s linear forwards;
+    }
+    @keyframes lpFill {
+      to { stroke-dashoffset: 0; }
+    }
+    .speak-active {
+      animation: pulseSpeak 0.65s ease-in-out infinite;
+    }
+    @keyframes pulseSpeak {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }

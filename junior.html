@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#F59E0B" />
+  <title>Pair Cents Junior｜低学年向けおこづかい帳</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./css/common.css" />
+  <link rel="stylesheet" href="./css/junior.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="app-shell">
+    <!-- iPhone Status Bar & Dynamic Island -->
+    <div class="mock-status-bar theme-card shrink-0 px-5 pt-2.5 pb-1.5 flex items-center justify-between text-[11px] font-extrabold select-none bg-white/95">
+      <span id="statusClock">17:16</span>
+      <div class="w-24 h-5 rounded-full bg-slate-900 flex items-center justify-end pr-2">
+        <span class="w-2 h-2 rounded-full bg-amber-400/90"></span>
+      </div>
+      <div class="flex items-center gap-1 opacity-80">
+        <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+        <i data-lucide="battery-full" class="w-4 h-4"></i>
+      </div>
+    </div>
+
+    <!-- Top Header -->
+    <header class="theme-card shrink-0 bg-white/95 backdrop-blur border-b-2 border-amber-200/80 px-3 py-2 z-20">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0 p-1">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjCC1SlWaYikwCmoV7cDhhBuKO_YRD44l82P8rui9HpIFTPz3fKbSXlnpgl1GVsyiEAW4lB13HtFqKYFgBCP1QTn-neW2cCJ4VaifjOwu_NrB3lkRHAM0nbG8tzTY9pw84DMNKNlzlXkm8/s1600/money_chokinbako.png" referrerpolicy="no-referrer" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" alt="貯金箱" class="w-full h-full object-contain" />
+            <span class="hidden text-2xl">🐷</span>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-xs font-extrabold tracking-tight truncate">Pair Cents Junior</h1>
+            <p class="text-[10px] font-bold text-amber-600 truncate" id="headerSubtitle">子どもモード（ハル）</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" id="hiraganaToggleBtn" class="h-7 px-1.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 flex items-center justify-center text-[11px] font-extrabold text-amber-800 transition" title="ひらがなモード（低学年向け）ON/OFF">
+            あ
+          </button>
+          <button type="button" id="skinPickerBtn" class="w-7 h-7 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 flex items-center justify-center text-amber-800 transition" title="背景・スキン変更">
+            <i data-lucide="palette" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="soundToggleBtn" class="w-7 h-7 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 flex items-center justify-center text-amber-800 transition" title="サウンド ON/OFF">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+          </button>
+          <div class="flex items-center bg-amber-100/80 p-1 rounded-full" role="group" aria-label="モード切替">
+            <button type="button" id="modeChildBtn" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold transition-all bg-amber-500 text-white shadow-sm">子ども</button>
+            <button type="button" id="modeParentBtn" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold transition-all text-amber-900">🔒 親</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main id="mainContent" class="flex-1 overflow-y-auto no-scrollbar px-3.5 py-3 pb-5 space-y-3.5"></main>
+
+    <!-- Bottom Navigation -->
+    <nav class="theme-card shrink-0 bg-white/95 backdrop-blur border-t-2 border-amber-200/80 px-1.5 pt-1.5 pb-1.5 z-20 grid grid-cols-5 gap-1">
+      <button type="button" data-tab="home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-amber-600 bg-amber-50 font-extrabold transition">
+        <i data-lucide="home" class="w-5 h-5 mb-0.5"></i>
+        <span id="navLabelHome" class="text-[10px]">ホーム</span>
+      </button>
+      <button type="button" data-tab="ledger" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:bg-amber-50/50 font-bold transition">
+        <i data-lucide="book-open" class="w-5 h-5 mb-0.5"></i>
+        <span id="navLabelLedger" class="text-[10px]">記帳・履歴</span>
+      </button>
+      <button type="button" data-tab="chores" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:bg-amber-50/50 font-bold transition relative">
+        <i data-lucide="sparkles" class="w-5 h-5 mb-0.5"></i>
+        <span id="navLabelChores" class="text-[10px]">お手伝い</span>
+        <span id="choreBadge" class="hidden absolute top-1 right-3 w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+      </button>
+      <button type="button" data-tab="gacha" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:bg-amber-50/50 font-bold transition relative">
+        <i data-lucide="gift" class="w-5 h-5 mb-0.5"></i>
+        <span id="navLabelGacha" class="text-[10px]">ガチャ</span>
+        <span id="gachaTicketBadge" class="absolute top-0.5 right-2 px-1.5 py-0.2 bg-rose-500 text-white text-[9px] font-extrabold rounded-full">0</span>
+      </button>
+      <button type="button" data-tab="battle" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:bg-amber-50/50 font-bold transition">
+        <i data-lucide="trophy" class="w-5 h-5 mb-0.5"></i>
+        <span id="navLabelBattle" class="text-[10px]">対戦</span>
+      </button>
+    </nav>
+
+    <!-- iPhone Home Indicator -->
+    <div class="mock-home-indicator theme-card shrink-0 bg-white/95 pb-2 pt-0.5 flex justify-center">
+      <div class="w-32 h-1 rounded-full bg-slate-300"></div>
+    </div>
+
+    <!-- Toast Notification (inside iPhone viewport) -->
+    <div id="toastContainer" class="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 z-50 w-[92%] flex flex-col items-center gap-1.5"></div>
+
+    <!-- Modal Container (inside iPhone viewport) -->
+    <div id="modalOverlay" class="hidden absolute inset-0 bg-slate-900/55 backdrop-blur-xs z-40 flex items-center justify-center p-4">
+      <div id="modalCard" class="bg-white text-slate-800 rounded-3xl shadow-2xl w-full max-w-[342px] p-4 border-2 border-amber-300 animate-pop max-h-[82%] overflow-y-auto no-scrollbar"></div>
+    </div>
+  </div>
+  <a href="./index.html" class="launcher-home-link" title="アプリ選択へ戻る">🏠 アプリ切替</a>
+  <script src="./js/config.js"></script>
+  <script src="./js/db.js"></script>
+  <script src="./js/junior.js"></script>
+</body>
+</html>

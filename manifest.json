@@ -1,0 +1,18 @@
+{
+  "name": "Pair Cents｜親子おこづかいアプリ",
+  "short_name": "Pair Cents",
+  "description": "保護者・高学年・低学年をつなぐ家族のおこづかい学習アプリ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F172A",
+  "theme_color": "#4F46E5",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

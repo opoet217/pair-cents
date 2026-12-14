@@ -1,0 +1,8 @@
+{
+  "appId": "com.paircents.family",
+  "appName": "Pair Cents",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https"
+  }
+}

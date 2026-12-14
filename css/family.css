@@ -1,0 +1,38 @@
+body {
+      font-family: 'Zen Maru Gothic', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 15%, #1E293B 0%, #0F172A 60%, #020617 100%);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Standard iPhone Viewport Shell (390x844) */
+    .iphone-frame {
+      width: 100%;
+      max-width: 390px;
+      height: 100vh;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    @media (min-width: 480px) {
+      body { padding: 14px 12px; }
+      .iphone-frame {
+        height: min(844px, calc(100vh - 28px));
+        border-radius: 46px;
+        border: 8px solid #1E293B;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(255, 255, 255, 0.14);
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.22s ease-out forwards; }
